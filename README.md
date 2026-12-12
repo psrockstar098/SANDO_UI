@@ -1,37 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <strong>SANDO UI</strong>
+</p>
 
-## Getting Started
+# SANDO UI — chat frontend for the Sando assistant
 
-First, run the development server:
+SANDO UI is the web frontend for Sando: streaming chat with A2UI
+components rendered live from the model, session memory, and
+knowledge tools. Monochrome only — black, white, and neutral.
 
-```bash
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
+[![React 19](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev)
+
+## Features
+
+- [x] **Streaming chat** — token stream with A2UI component rendering
+- [x] **A2UI catalog** — own monochrome components, no basic-catalog styles
+- [x] **Session tools** — memory, export/import, knowledge endpoints proxied
+- [x] **Auth** — Keycloak (`keycloak-js` + admin client)
+- [x] **Pages** — chat, plan, help, A2UI test page
+
+## Quick Start
+
+```sh
+git clone https://github.com/psrockstar098/SANDO_UI
+cd SANDO_UI
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Part | Job |
+|---|---|
+| `app/chat/` | chat page |
+| `app/api/` | proxy to SANDO backend (session, memory, knowledge) |
+| `components/chat/A2UIAnswer.tsx` | A2UI rendering, monochrome |
+| `docs/a2ui.md` | A2UI contract |
 
-## Learn More
+Backend: [sando](https://github.com/psrockstar098/sando) ·
+Voice: [sando-audio](https://github.com/psrockstar098/sando-audio)
 
-To learn more about Next.js, take a look at the following resources:
+## Design rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Monochrome only: black, white, `neutral-*`, `currentColor`.
+- Geist font, Tailwind CSS 4, shadcn components.
+- See [AGENTS.md](AGENTS.md) before writing code — this Next.js
+  version has breaking changes vs older releases.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Honest limits
 
-## Deploy on Vercel
+- Needs the SANDO backend + Keycloak running; not standalone.
+- No public deployment linked yet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Community & Support
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# SANDO_UI
+- GitHub Issues — best for bugs
+
+## License
+
+See repository.
